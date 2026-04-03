@@ -1,16 +1,115 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowRight, Users, FileText, Search, Trophy, Star, Handshake } from "lucide-react";
+import heroImg from "@/assets/hero-stadium.jpg";
+import AnimatedSection from "@/components/AnimatedSection";
+import SectionHeading from "@/components/SectionHeading";
+import PlayerCard from "@/components/PlayerCard";
+import { players } from "@/data/players";
+import { Button } from "@/components/ui/button";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
-  return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
-    </div>
-  );
-};
+const services = [
+  { icon: Users, title: "Player Representation", desc: "Elite athlete management with personalized career strategies." },
+  { icon: FileText, title: "Contract Negotiation", desc: "Securing the best terms and conditions for our clients." },
+  { icon: Search, title: "Talent Scouting", desc: "Identifying the next generation of football superstars." },
+  { icon: Trophy, title: "Career Management", desc: "Long-term career planning from youth to retirement." },
+  { icon: Star, title: "Branding & Sponsorship", desc: "Building powerful personal brands and commercial partnerships." },
+  { icon: Handshake, title: "Transfer Advisory", desc: "Strategic guidance for seamless club transitions." },
+];
 
-const Index = PlaceholderIndex;
+const Index = () => (
+  <div>
+    {/* Hero */}
+    <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <img src={heroImg} alt="Stadium" width={1920} height={1080} className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsla(220,20%,7%,0.4) 0%, hsla(220,20%,7%,0.9) 100%)" }} />
+      <div className="relative z-10 text-center px-4 max-w-4xl">
+        <motion.h1
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="font-heading text-4xl md:text-7xl font-bold uppercase tracking-wide leading-tight"
+        >
+          Managing Talent.{" "}
+          <span className="text-gold-gradient">Building Champions.</span>
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="text-muted-foreground text-lg md:text-xl mt-6 max-w-2xl mx-auto"
+        >
+          Solokra Management Firm — the premier sports agency representing elite football talent worldwide.
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="flex flex-col sm:flex-row gap-4 justify-center mt-10"
+        >
+          <Link to="/players">
+            <Button size="lg" className="bg-gold-gradient text-primary-foreground font-heading uppercase tracking-wider text-base px-8 hover:opacity-90 transition-opacity">
+              View Players <ArrowRight className="ml-2" size={18} />
+            </Button>
+          </Link>
+          <Link to="/contact">
+            <Button size="lg" variant="outline" className="border-primary text-primary font-heading uppercase tracking-wider text-base px-8 hover:bg-primary hover:text-primary-foreground transition-all">
+              Contact Us
+            </Button>
+          </Link>
+        </motion.div>
+      </div>
+    </section>
+
+    {/* Featured Players */}
+    <section className="py-24 px-4">
+      <div className="container mx-auto">
+        <SectionHeading title="Featured Players" subtitle="Our roster of elite athletes competing at the highest level." />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {players.map((p, i) => (
+            <AnimatedSection key={p.id} delay={i * 0.1}>
+              <PlayerCard player={p} />
+            </AnimatedSection>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Services */}
+    <section className="py-24 px-4 bg-card">
+      <div className="container mx-auto">
+        <SectionHeading title="Our Services" subtitle="Comprehensive management solutions for professional athletes." />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((s, i) => (
+            <AnimatedSection key={s.title} delay={i * 0.08}>
+              <div className="p-6 rounded-lg border border-border bg-background hover:border-primary/40 transition-colors group">
+                <s.icon className="text-primary mb-4" size={32} />
+                <h3 className="font-heading text-lg font-semibold mb-2 text-foreground">{s.title}</h3>
+                <p className="text-sm text-muted-foreground">{s.desc}</p>
+              </div>
+            </AnimatedSection>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* CTA */}
+    <section className="py-24 px-4 text-center">
+      <AnimatedSection>
+        <h2 className="font-heading text-3xl md:text-5xl font-bold uppercase mb-6">
+          Ready to <span className="text-gold-gradient">Elevate</span> Your Career?
+        </h2>
+        <p className="text-muted-foreground max-w-xl mx-auto mb-8">
+          Join Solokra and unlock your full potential with world-class management and representation.
+        </p>
+        <Link to="/contact">
+          <Button size="lg" className="bg-gold-gradient text-primary-foreground font-heading uppercase tracking-wider text-base px-10 hover:opacity-90">
+            Get in Touch
+          </Button>
+        </Link>
+      </AnimatedSection>
+    </section>
+  </div>
+);
 
 export default Index;
