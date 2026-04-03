@@ -12,6 +12,7 @@ import Players from "./pages/Players";
 import PlayerProfile from "./pages/PlayerProfile";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
+import Announcements from "./pages/Announcements";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +32,7 @@ const App = () => (
             <Route path="/players" element={<Players />} />
             <Route path="/players/:id" element={<PlayerProfile />} />
             <Route path="/gallery" element={<Gallery />} />
+            <Route path="/announcements" element={<Announcements />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
