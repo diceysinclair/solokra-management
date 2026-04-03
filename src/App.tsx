@@ -12,6 +12,7 @@ import Players from "./pages/Players";
 import PlayerProfile from "./pages/PlayerProfile";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
+import Announcements from "./pages/Announcements";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
