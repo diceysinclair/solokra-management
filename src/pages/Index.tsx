@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Users, FileText, Search, Trophy, Star, Handshake } from "lucide-react";
+import { ArrowRight, Users, FileText, Search, Trophy, Star, Handshake, Megaphone } from "lucide-react";
 import heroImg from "@/assets/hero-stadium.jpg";
 import AnimatedSection from "@/components/AnimatedSection";
 import SectionHeading from "@/components/SectionHeading";
 import PlayerCard from "@/components/PlayerCard";
 import { players } from "@/data/players";
+import { announcements } from "@/data/announcements";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 const services = [
   { icon: Users, title: "Player Representation", desc: "Elite athlete management with personalized career strategies." },
@@ -16,6 +18,14 @@ const services = [
   { icon: Star, title: "Branding & Sponsorship", desc: "Building powerful personal brands and commercial partnerships." },
   { icon: Handshake, title: "Transfer Advisory", desc: "Strategic guidance for seamless club transitions." },
 ];
+
+const categoryColor: Record<string, string> = {
+  Transfer: "bg-primary/20 text-primary border-primary/30",
+  Partnership: "bg-accent/20 text-accent-foreground border-accent/30",
+  Award: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
+  Event: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+  News: "bg-muted text-muted-foreground border-border",
+};
 
 const Index = () => (
   <div>
@@ -66,23 +76,60 @@ const Index = () => (
       <div className="container mx-auto">
         <SectionHeading title="Featured Players" subtitle="Our roster of elite athletes competing at the highest level." />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {players.map((p, i) => (
+          {players.slice(0, 4).map((p, i) => (
             <AnimatedSection key={p.id} delay={i * 0.1}>
               <PlayerCard player={p} />
             </AnimatedSection>
           ))}
         </div>
+        <div className="text-center mt-10">
+          <Link to="/players">
+            <Button variant="outline" className="border-primary text-primary font-heading uppercase tracking-wider hover:bg-primary hover:text-primary-foreground">
+              View All Players <ArrowRight className="ml-2" size={16} />
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </section>
+
+    {/* Announcements */}
+    <section className="py-24 px-4 bg-card">
+      <div className="container mx-auto">
+        <SectionHeading title="Announcements" subtitle="Latest news and updates from Solokra Management." />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {announcements.slice(0, 3).map((a, i) => (
+            <AnimatedSection key={a.id} delay={i * 0.1}>
+              <div className="p-6 rounded-lg border border-border bg-background hover:border-primary/40 transition-colors h-full flex flex-col">
+                <div className="flex items-center justify-between mb-3">
+                  <Badge variant="outline" className={categoryColor[a.category] || categoryColor.News}>
+                    {a.category}
+                  </Badge>
+                  <span className="text-xs text-muted-foreground">{new Date(a.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
+                </div>
+                <h3 className="font-heading text-lg font-semibold text-foreground mb-2">{a.title}</h3>
+                <p className="text-sm text-muted-foreground flex-1">{a.summary}</p>
+              </div>
+            </AnimatedSection>
+          ))}
+        </div>
+        <div className="text-center mt-10">
+          <Link to="/announcements">
+            <Button variant="outline" className="border-primary text-primary font-heading uppercase tracking-wider hover:bg-primary hover:text-primary-foreground">
+              All Announcements <Megaphone className="ml-2" size={16} />
+            </Button>
+          </Link>
+        </div>
       </div>
     </section>
 
     {/* Services */}
-    <section className="py-24 px-4 bg-card">
+    <section className="py-24 px-4">
       <div className="container mx-auto">
         <SectionHeading title="Our Services" subtitle="Comprehensive management solutions for professional athletes." />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((s, i) => (
             <AnimatedSection key={s.title} delay={i * 0.08}>
-              <div className="p-6 rounded-lg border border-border bg-background hover:border-primary/40 transition-colors group">
+              <div className="p-6 rounded-lg border border-border bg-card hover:border-primary/40 transition-colors group">
                 <s.icon className="text-primary mb-4" size={32} />
                 <h3 className="font-heading text-lg font-semibold mb-2 text-foreground">{s.title}</h3>
                 <p className="text-sm text-muted-foreground">{s.desc}</p>
