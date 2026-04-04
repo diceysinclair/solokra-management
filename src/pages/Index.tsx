@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Users, FileText, Search, Trophy, Star, Handshake, Megaphone } from "lucide-react";
+import { ArrowRight, Users, FileText, Search, Trophy, Star, Handshake, Megaphone, Quote } from "lucide-react";
 import heroImg from "@/assets/hero-stadium.jpg";
 import AnimatedSection from "@/components/AnimatedSection";
 import SectionHeading from "@/components/SectionHeading";
 import PlayerCard from "@/components/PlayerCard";
 import { players } from "@/data/players";
 import { announcements } from "@/data/announcements";
+import { testimonials } from "@/data/testimonials";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
