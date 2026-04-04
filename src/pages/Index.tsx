@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Users, FileText, Search, Trophy, Star, Handshake, Megaphone } from "lucide-react";
+import { ArrowRight, Users, FileText, Search, Trophy, Star, Handshake, Megaphone, Quote } from "lucide-react";
 import heroImg from "@/assets/hero-stadium.jpg";
 import AnimatedSection from "@/components/AnimatedSection";
 import SectionHeading from "@/components/SectionHeading";
 import PlayerCard from "@/components/PlayerCard";
 import { players } from "@/data/players";
 import { announcements } from "@/data/announcements";
+import { testimonials } from "@/data/testimonials";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -133,6 +134,27 @@ const Index = () => (
                 <s.icon className="text-primary mb-4" size={32} />
                 <h3 className="font-heading text-lg font-semibold mb-2 text-foreground">{s.title}</h3>
                 <p className="text-sm text-muted-foreground">{s.desc}</p>
+              </div>
+            </AnimatedSection>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Testimonials */}
+    <section className="py-24 px-4 bg-card">
+      <div className="container mx-auto">
+        <SectionHeading title="What They Say" subtitle="Trusted by clubs, loved by players." />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {testimonials.slice(0, 3).map((t, i) => (
+            <AnimatedSection key={t.id} delay={i * 0.1}>
+              <div className="p-6 rounded-lg border border-border bg-background h-full flex flex-col">
+                <Quote className="text-primary mb-4 shrink-0" size={28} />
+                <p className="text-muted-foreground italic flex-1 leading-relaxed">"{t.quote}"</p>
+                <div className="mt-6 pt-4 border-t border-border">
+                  <p className="font-heading font-semibold text-foreground">{t.author}</p>
+                  <p className="text-xs text-muted-foreground">{t.role}{t.club ? ` · ${t.club}` : ""}</p>
+                </div>
               </div>
             </AnimatedSection>
           ))}

@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, MapPin, Calendar, Target, Footprints, Eye, Mail } from "lucide-react";
+import { ArrowLeft, MapPin, Calendar, Target, Footprints, Eye, Mail, Download, User } from "lucide-react";
 import { motion } from "framer-motion";
 import { players } from "@/data/players";
 import { Button } from "@/components/ui/button";
@@ -69,8 +69,33 @@ const PlayerProfile = () => {
             <h2 className="font-heading text-2xl font-bold mb-4 text-foreground">Biography</h2>
             <p className="text-muted-foreground leading-relaxed text-lg">{player.bio}</p>
           </AnimatedSection>
+        </div>
+      </section>
 
-          <AnimatedSection className="mt-10 flex gap-4 flex-wrap">
+      {/* Profile */}
+      <section className="py-16 px-4 bg-card">
+        <div className="container mx-auto max-w-3xl">
+          <AnimatedSection>
+            <div className="flex items-center gap-3 mb-6">
+              <User className="text-primary" size={24} />
+              <h2 className="font-heading text-2xl font-bold text-foreground">Player Profile</h2>
+            </div>
+            <p className="text-muted-foreground leading-relaxed text-lg">{player.profile}</p>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Actions */}
+      <section className="py-16 px-4">
+        <div className="container mx-auto max-w-3xl">
+          <AnimatedSection className="flex gap-4 flex-wrap">
+            {player.cvUrl && (
+              <a href={player.cvUrl} download>
+                <Button variant="outline" className="border-primary text-primary font-heading uppercase tracking-wider hover:bg-primary hover:text-primary-foreground">
+                  <Download size={16} className="mr-2" /> Download CV
+                </Button>
+              </a>
+            )}
             <Link to="/contact">
               <Button className="bg-gold-gradient text-primary-foreground font-heading uppercase tracking-wider hover:opacity-90">
                 <Mail size={16} className="mr-2" /> Contact Agent
