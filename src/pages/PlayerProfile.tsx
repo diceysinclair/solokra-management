@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, MapPin, Calendar, Target, Footprints, Eye, Mail, Download, User } from "lucide-react";
+import { ArrowLeft, MapPin, Calendar, Target, Footprints, Eye, Mail, Download, User, ArrowRightLeft, Briefcase, Info } from "lucide-react";
 import { motion } from "framer-motion";
 import { players } from "@/data/players";
 import { Button } from "@/components/ui/button";
@@ -62,8 +62,38 @@ const PlayerProfile = () => {
         </div>
       </section>
 
-      {/* Bio */}
+      {/* Personal Details */}
       <section className="py-16 px-4">
+        <div className="container mx-auto max-w-3xl">
+          <AnimatedSection>
+            <div className="flex items-center gap-3 mb-6">
+              <Info className="text-primary" size={24} />
+              <h2 className="font-heading text-2xl font-bold text-foreground">Personal Details</h2>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              {[
+                { label: "Full Name", value: player.personalDetails.fullName },
+                { label: "Date of Birth", value: player.personalDetails.dateOfBirth },
+                { label: "Place of Birth", value: player.personalDetails.placeOfBirth },
+                { label: "Height", value: player.personalDetails.height },
+                { label: "Weight", value: player.personalDetails.weight },
+                { label: "Preferred Foot", value: player.personalDetails.preferredFoot },
+                { label: "Languages", value: player.personalDetails.languages.join(", ") },
+                { label: "Contract Until", value: player.personalDetails.contractUntil },
+                { label: "Market Value", value: player.personalDetails.marketValue },
+              ].map((d) => (
+                <div key={d.label} className="p-4 rounded-lg border border-border bg-card">
+                  <p className="text-xs text-primary font-heading uppercase tracking-wider mb-1">{d.label}</p>
+                  <p className="text-foreground text-sm font-medium">{d.value}</p>
+                </div>
+              ))}
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Bio */}
+      <section className="py-16 px-4 bg-card">
         <div className="container mx-auto max-w-3xl">
           <AnimatedSection>
             <h2 className="font-heading text-2xl font-bold mb-4 text-foreground">Biography</h2>
@@ -73,7 +103,7 @@ const PlayerProfile = () => {
       </section>
 
       {/* Profile */}
-      <section className="py-16 px-4 bg-card">
+      <section className="py-16 px-4">
         <div className="container mx-auto max-w-3xl">
           <AnimatedSection>
             <div className="flex items-center gap-3 mb-6">
@@ -85,8 +115,67 @@ const PlayerProfile = () => {
         </div>
       </section>
 
-      {/* Actions */}
+      {/* Career History */}
+      <section className="py-16 px-4 bg-card">
+        <div className="container mx-auto max-w-3xl">
+          <AnimatedSection>
+            <div className="flex items-center gap-3 mb-6">
+              <Briefcase className="text-primary" size={24} />
+              <h2 className="font-heading text-2xl font-bold text-foreground">Career History</h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border text-left">
+                    <th className="pb-3 pr-4 font-heading uppercase text-xs tracking-wider text-muted-foreground">Club</th>
+                    <th className="pb-3 pr-4 font-heading uppercase text-xs tracking-wider text-muted-foreground">Seasons</th>
+                    <th className="pb-3 pr-4 font-heading uppercase text-xs tracking-wider text-muted-foreground text-center">Apps</th>
+                    <th className="pb-3 pr-4 font-heading uppercase text-xs tracking-wider text-muted-foreground text-center">Goals</th>
+                    <th className="pb-3 font-heading uppercase text-xs tracking-wider text-muted-foreground text-center">Assists</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {player.careerHistory.map((c, i) => (
+                    <tr key={i} className="border-b border-border/50 last:border-0">
+                      <td className="py-3 pr-4 text-foreground font-medium">{c.club}</td>
+                      <td className="py-3 pr-4 text-muted-foreground">{c.seasons}</td>
+                      <td className="py-3 pr-4 text-center text-foreground">{c.appearances}</td>
+                      <td className="py-3 pr-4 text-center text-foreground">{c.goals}</td>
+                      <td className="py-3 text-center text-foreground">{c.assists}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Transfer History */}
       <section className="py-16 px-4">
+        <div className="container mx-auto max-w-3xl">
+          <AnimatedSection>
+            <div className="flex items-center gap-3 mb-6">
+              <ArrowRightLeft className="text-primary" size={24} />
+              <h2 className="font-heading text-2xl font-bold text-foreground">Transfer History</h2>
+            </div>
+            <div className="space-y-4">
+              {player.transfers.map((t, i) => (
+                <div key={i} className="flex items-center gap-4 p-4 rounded-lg border border-border bg-card">
+                  <div className="font-heading text-lg font-bold text-primary shrink-0 w-14">{t.season}</div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-foreground text-sm font-medium truncate">{t.from} → {t.to}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{t.type}{t.fee && t.type !== "Loan" ? ` · ${t.fee}` : t.type === "Loan" ? " (Loan)" : ""}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Actions */}
+      <section className="py-16 px-4 bg-card">
         <div className="container mx-auto max-w-3xl">
           <AnimatedSection className="flex gap-4 flex-wrap">
             {player.cvUrl && (

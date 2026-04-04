@@ -1,6 +1,7 @@
 import { Target, Eye, Shield, Award, Users, Globe } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 import SectionHeading from "@/components/SectionHeading";
+import managerImg from "@/assets/manager.jpg";
 
 const values = [
   { icon: Shield, title: "Integrity", desc: "Transparent and ethical representation at every level." },
@@ -35,8 +36,64 @@ const About = () => (
       </div>
     </section>
 
-    {/* Mission & Vision */}
+    {/* Manager / Founder */}
     <section className="py-20 px-4 bg-card">
+      <div className="container mx-auto max-w-5xl">
+        <AnimatedSection>
+          <div className="grid md:grid-cols-5 gap-10 items-center">
+            <div className="md:col-span-2">
+              <div className="relative rounded-lg overflow-hidden border border-border">
+                <img
+                  src={managerImg}
+                  alt="Solomon Okra — Founder & CEO"
+                  loading="lazy"
+                  width={768}
+                  height={960}
+                  className="w-full h-auto object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+              </div>
+            </div>
+            <div className="md:col-span-3">
+              <p className="text-primary font-heading uppercase tracking-widest text-sm mb-2">Founder &amp; CEO</p>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold uppercase text-foreground mb-4">
+                Solomon <span className="text-gold-gradient">Okra</span>
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Solomon Okra is a UEFA-licensed football agent and the visionary behind Solokra Management Firm. With over 15 years of experience in the sports industry, Solomon has brokered more than €500 million in transfer deals across Europe's top five leagues. His journey began as a youth coach in Lagos, Nigeria, where he witnessed first-hand the untapped potential of African talent — a realisation that inspired him to build bridges between emerging players and the world's biggest clubs.
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                After earning a Master's degree in Sports Management from Loughborough University, Solomon worked at two leading agencies before founding Solokra in 2015. Under his leadership, the firm has grown from a two-person operation to a global agency with offices in London, Dubai, and São Paulo, representing over 50 elite athletes in 12 leagues worldwide.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Solomon is known for his hands-on approach, often personally overseeing every transfer negotiation and career plan. Beyond business, he is a passionate advocate for athlete welfare, mental health in sport, and grassroots football development across Africa and the Caribbean.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-6 text-sm">
+                <div>
+                  <p className="text-primary font-heading font-semibold uppercase text-xs tracking-wider">Position</p>
+                  <p className="text-foreground">Founder &amp; CEO</p>
+                </div>
+                <div>
+                  <p className="text-primary font-heading font-semibold uppercase text-xs tracking-wider">Based In</p>
+                  <p className="text-foreground">London, UK</p>
+                </div>
+                <div>
+                  <p className="text-primary font-heading font-semibold uppercase text-xs tracking-wider">Experience</p>
+                  <p className="text-foreground">15+ Years</p>
+                </div>
+                <div>
+                  <p className="text-primary font-heading font-semibold uppercase text-xs tracking-wider">Deals Brokered</p>
+                  <p className="text-foreground">€500M+</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </AnimatedSection>
+      </div>
+    </section>
+
+    {/* Mission & Vision */}
+    <section className="py-20 px-4">
       <div className="container mx-auto grid md:grid-cols-2 gap-12 max-w-5xl">
         <AnimatedSection>
           <div className="flex items-start gap-4">
@@ -64,13 +121,13 @@ const About = () => (
     </section>
 
     {/* Values */}
-    <section className="py-24 px-4">
+    <section className="py-24 px-4 bg-card">
       <div className="container mx-auto">
         <SectionHeading title="Our Values" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
           {values.map((v, i) => (
             <AnimatedSection key={v.title} delay={i * 0.1}>
-              <div className="text-center p-6 rounded-lg border border-border bg-card">
+              <div className="text-center p-6 rounded-lg border border-border bg-background">
                 <v.icon className="text-primary mx-auto mb-4" size={32} />
                 <h4 className="font-heading text-lg font-semibold mb-2 text-foreground">{v.title}</h4>
                 <p className="text-sm text-muted-foreground">{v.desc}</p>
@@ -82,7 +139,7 @@ const About = () => (
     </section>
 
     {/* Milestones */}
-    <section className="py-24 px-4 bg-card">
+    <section className="py-24 px-4">
       <div className="container mx-auto max-w-3xl">
         <SectionHeading title="Milestones" subtitle="Key moments in our journey." />
         <div className="space-y-8">
@@ -101,7 +158,7 @@ const About = () => (
     </section>
 
     {/* Stats */}
-    <section className="py-24 px-4">
+    <section className="py-24 px-4 bg-card">
       <div className="container mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto text-center">
           {[
