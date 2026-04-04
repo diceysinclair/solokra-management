@@ -141,6 +141,27 @@ const Index = () => (
       </div>
     </section>
 
+    {/* Testimonials */}
+    <section className="py-24 px-4 bg-card">
+      <div className="container mx-auto">
+        <SectionHeading title="What They Say" subtitle="Trusted by clubs, loved by players." />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {testimonials.slice(0, 3).map((t, i) => (
+            <AnimatedSection key={t.id} delay={i * 0.1}>
+              <div className="p-6 rounded-lg border border-border bg-background h-full flex flex-col">
+                <Quote className="text-primary mb-4 shrink-0" size={28} />
+                <p className="text-muted-foreground italic flex-1 leading-relaxed">"{t.quote}"</p>
+                <div className="mt-6 pt-4 border-t border-border">
+                  <p className="font-heading font-semibold text-foreground">{t.author}</p>
+                  <p className="text-xs text-muted-foreground">{t.role}{t.club ? ` · ${t.club}` : ""}</p>
+                </div>
+              </div>
+            </AnimatedSection>
+          ))}
+        </div>
+      </div>
+    </section>
+
     {/* CTA */}
     <section className="py-24 px-4 text-center">
       <AnimatedSection>
