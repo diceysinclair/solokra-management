@@ -232,6 +232,7 @@ const Index = () => {
       </AnimatedSection>
     </section>
   </div>
-);
+  );
+};
 
 export default Index;
