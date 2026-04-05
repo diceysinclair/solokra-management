@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import logo from "@/assets/solokra-logo.png";
 
 const links = [
   { to: "/", label: "Home" },
@@ -20,8 +21,9 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
       <div className="container mx-auto flex items-center justify-between h-16 px-4">
-        <Link to="/" className="font-heading text-2xl font-bold tracking-wider">
-          <span className="text-gold-gradient">SOLOKRA</span>
+        <Link to="/" className="flex items-center gap-3">
+          <img src={logo} alt="Solokra Logo" width={40} height={40} className="rounded-full border-2 border-primary object-cover" />
+          <span className="font-heading text-2xl font-bold tracking-wider text-gold-gradient">SOLOKRA</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
