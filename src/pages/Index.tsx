@@ -1,5 +1,6 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Users, FileText, Search, Trophy, Star, Handshake, Megaphone, Quote } from "lucide-react";
 import heroImg from "@/assets/hero-stadium.jpg";
 import AnimatedSection from "@/components/AnimatedSection";
