@@ -87,7 +87,7 @@ const Index = () => {
     <section className="py-24 px-4 bg-card">
       <div className="container mx-auto">
         <SectionHeading title="Player Spotlight" subtitle="Meet our elite athletes — one at a time." />
-        <div className="relative max-w-md mx-auto">
+        <div className="relative max-w-xs mx-auto">
           <AnimatePresence mode="wait">
             <motion.div
               key={players[currentPlayer].id}
