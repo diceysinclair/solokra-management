@@ -29,7 +29,17 @@ const categoryColor: Record<string, string> = {
   News: "bg-muted text-muted-foreground border-border",
 };
 
-const Index = () => (
+const Index = () => {
+  const [currentPlayer, setCurrentPlayer] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentPlayer((prev) => (prev + 1) % players.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
   <div>
     {/* Hero */}
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
