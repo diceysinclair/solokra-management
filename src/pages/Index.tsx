@@ -105,7 +105,7 @@ const Index = () => {
                   />
                   <div className="p-5 text-center">
                     <h3 className="font-heading text-xl font-bold text-foreground">{players[currentPlayer].name}</h3>
-                    <p className="text-sm text-primary mt-1">{players[currentPlayer].position} · {players[currentPlayer].club}</p>
+                    <p className="text-sm text-primary mt-1">{players[currentPlayer].position} · {players[currentPlayer].nationality}</p>
                   </div>
                 </div>
               </Link>
