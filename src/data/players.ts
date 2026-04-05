@@ -6,6 +6,8 @@ import player5 from "@/assets/player-5.jpg";
 import player6 from "@/assets/player-6.jpg";
 import player7 from "@/assets/player-7.jpg";
 import player8 from "@/assets/player-8.jpg";
+import player9 from "@/assets/player-9.jpg";
+import player10 from "@/assets/player-10.jpg";
 
 export interface Transfer {
   season: string;
