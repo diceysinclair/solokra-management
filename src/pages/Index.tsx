@@ -83,6 +83,48 @@ const Index = () => {
       </div>
     </section>
 
+    {/* Player Showcase - Auto-rotating */}
+    <section className="py-24 px-4 bg-card">
+      <div className="container mx-auto">
+        <SectionHeading title="Player Spotlight" subtitle="Meet our elite athletes — one at a time." />
+        <div className="relative max-w-md mx-auto">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={players[currentPlayer].id}
+              initial={{ opacity: 0, x: 60 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -60 }}
+              transition={{ duration: 0.5 }}
+            >
+              <Link to={`/players/${players[currentPlayer].id}`} className="block">
+                <div className="rounded-xl overflow-hidden border border-border bg-background hover:border-primary/40 transition-colors">
+                  <img
+                    src={players[currentPlayer].image}
+                    alt={players[currentPlayer].name}
+                    className="w-full aspect-[3/4] object-cover"
+                  />
+                  <div className="p-5 text-center">
+                    <h3 className="font-heading text-xl font-bold text-foreground">{players[currentPlayer].name}</h3>
+                    <p className="text-sm text-primary mt-1">{players[currentPlayer].position} · {players[currentPlayer].club}</p>
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          </AnimatePresence>
+          {/* Dots */}
+          <div className="flex justify-center gap-2 mt-6">
+            {players.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrentPlayer(i)}
+                className={`w-2.5 h-2.5 rounded-full transition-colors ${i === currentPlayer ? "bg-primary" : "bg-muted-foreground/30"}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
     {/* Featured Players */}
     <section className="py-24 px-4">
       <div className="container mx-auto">
